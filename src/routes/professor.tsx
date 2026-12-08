@@ -24,9 +24,10 @@ function AreaProfessor() {
     setErro("");
     setConferindo(true);
     try {
-      const resposta = await conferir({ data: { senha } });
+      const senhaLimpa = senha.trim().toLowerCase();
+      const resposta = await conferir({ data: { senha: senhaLimpa } });
       if (resposta.ok) {
-        entrarComoProfessor(senha);
+        entrarComoProfessor(senhaLimpa);
         marcarLogado();
       } else {
         setErro("Senha incorreta.");
